@@ -1,40 +1,44 @@
-"""FastAPI application entrypoint for Movie Buddy."""
+"""FastAPI application entrypoint for Movie Buddy (Render 512 MB Free Tier ready)."""
 
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+import threading
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 from src.config import EMBEDDING_MODEL, GROQ_MODEL, UI_DIR
 from src.pipeline import MovieBuddyPipeline
 
+app = FastAPI(
+    title="Movie Buddy",
+    description="Vibe-first, India-first grounded movie and series finder.",
+    version="0.2.0",
+)
+
+_pipeline_lock = threading.Lock()
+_pipeline: MovieBuddyPipeline | None = None
+
+
+def get_pipeline() -> MovieBuddyPipeline:
+    """Lazy-load FastEmbed, committed ChromaDB, and metadata once on the first request."""
+    global _pipeline
+    if _pipeline is None:
+        with _pipeline_lock:
+            if _pipeline is None:
+                _pipeline = MovieBuddyPipeline()
+    return _pipeline
+
 
 class ChatRequest(BaseModel):
     query: str = ""
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    """Load FastEmbed, ChromaDB, and Clean Metadata Store once at startup (EC-054)."""
-    app.state.pipeline = MovieBuddyPipeline()
-    yield
-
-
-app = FastAPI(
-    title="Movie Buddy",
-    description="Vibe-first, India-first grounded movie and series finder.",
-    version="0.2.0",
-    lifespan=lifespan,
-)
-
-
 @app.get("/health")
 def health() -> dict[str, str]:
-    """Return service health and active free-tier model configuration."""
+    """Immediate healthcheck so Render binds 0.0.0.0:$PORT without waiting on model load."""
     return {
         "status": "ok",
         "service": "movie-buddy",
@@ -50,8 +54,8 @@ def serve_ui() -> FileResponse:
 
 
 @app.post("/api/chat")
-def chat(payload: ChatRequest, request: Request) -> JSONResponse:
+def chat(payload: ChatRequest) -> JSONResponse:
     """Run Guard -> Retrieve -> Generate -> Verify -> Render for a user query."""
-    pipeline: MovieBuddyPipeline = request.app.state.pipeline
+    pipeline = get_pipeline()
     result: dict[str, Any] = pipeline.ask(payload.query)
     return JSONResponse(content=result)
