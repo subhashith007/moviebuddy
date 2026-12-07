@@ -1,0 +1,573 @@
+<!-- Movie Buddy — Late-Night Cinema Ticket Booth -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Buddy — Late-Night Cinema Ticket Booth</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ink-navy': '#0A0A14',
+            'on-ink-navy': '#F2EFFE',
+            'ink-surface': '#141424',
+            'on-ink-surface': '#F2EFFE',
+            'ink-surface-elevated': '#1E1E32',
+            'on-ink-surface-elevated': '#E4E1F0',
+            'ink-border': '#302F3B',
+            'ink-muted': '#ACA9B8',
+            'ticket-cream': '#F6EBD9',
+            'on-ticket-cream': '#201B10',
+            'ticket-cream-inset': '#ECE1CF',
+            'on-ticket-cream-inset': '#201B10',
+            'ticket-ink-muted': '#4C4639',
+            'ticket-border': '#D7C4AD',
+            'neon-amber': '#FFB020',
+            'on-neon-amber': '#291800',
+            'hot-pink': '#FF4D8D',
+            'electric-violet': '#7B5CFF',
+            'pill-free': '#C5FFC8',
+            'on-pill-free': '#003914',
+            'pill-sub': '#E6DEFF',
+            'on-pill-sub': '#1C0062',
+            'pill-rent': '#DBE1FF',
+            'on-pill-rent': '#00174B',
+            'pill-buy': '#FFD9E0',
+            'on-pill-buy': '#3F001A',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'card': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Bricolage Grotesque"', 'sans-serif'],
+            'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+            'title': ['"Bricolage Grotesque"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'mono-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '700' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+          },
+          transitionDuration: {
+            'state-change': '180ms',
+            'ticket-enter': '360ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'ticket-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+            'ticket-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Subtle film grain without external images or data URIs */
+    .film-grain {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(255, 176, 32, 0.02) 1px, transparent 0);
+      background-size: 24px 24px, 37px 37px;
+      background-position: 0 0, 12px 15px;
+    }
+
+    .vibe-glow {
+      text-shadow:
+        0 0 18px rgba(255, 176, 32, 0.55),
+        0 0 42px rgba(255, 176, 32, 0.3);
+    }
+
+    /* Marquee bulb border chase */
+    .marquee-shell {
+      position: relative;
+      box-shadow:
+        0 0 36px rgba(255, 176, 32, 0.14),
+        0 0 60px rgba(123, 92, 255, 0.12);
+    }
+
+    .marquee-bulb {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #FFB020;
+      box-shadow: 0 0 8px rgba(255, 176, 32, 0.85);
+      animation: marqueeChase 1.8s infinite ease-in-out;
+    }
+
+    .marquee-bulb:nth-child(2n) { animation-delay: 0.45s; }
+    .marquee-bulb:nth-child(3n) { animation-delay: 0.9s; }
+
+    @keyframes marqueeChase {
+      0%, 100% {
+        opacity: 0.28;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes ticketFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ticket-stagger {
+      animation: ticketFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .ticket-stub-card, .ticket-card {
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.52),
+        0 0 28px rgba(255, 176, 32, 0.08);
+    }
+
+    .ticket-stub-card:hover, .ticket-card:hover {
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.65),
+        0 0 32px rgba(255, 176, 32, 0.22);
+    }
+
+    /* Poster gradients (no external images) */
+    .poster-grad-1 {
+      background: linear-gradient(135deg, #291800 0%, #FFB020 55%, #FF4D8D 100%);
+    }
+    .poster-grad-2 {
+      background: linear-gradient(135deg, #1C0062 0%, #7B5CFF 52%, #FF4D8D 100%);
+    }
+    .poster-grad-3 {
+      background: linear-gradient(135deg, #3F001A 0%, #FF4D8D 55%, #FFB020 100%);
+    }
+    .poster-grad-4 {
+      background: linear-gradient(135deg, #003914 0%, #7B5CFF 55%, #FFB020 100%);
+    }
+    .poster-grad-5 {
+      background: linear-gradient(135deg, #00174B 0%, #FFB020 55%, #7B5CFF 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-ink-navy text-on-ink-navy font-body antialiased selection:bg-neon-amber selection:text-on-neon-amber">
+  <div class="relative min-h-screen flex flex-col justify-between overflow-x-hidden film-grain">
+
+    <!-- Ambient late-night cinema glows -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-electric-violet opacity-15 blur-[120px]"></div>
+      <div class="absolute top-1/3 -left-24 w-[380px] h-[380px] rounded-full bg-hot-pink opacity-10 blur-[120px]"></div>
+      <div class="absolute bottom-16 -right-24 w-[420px] h-[360px] rounded-full bg-neon-amber opacity-10 blur-[120px]"></div>
+    </div>
+
+    <!-- Faint floating Indian cinema scripts -->
+    <div aria-hidden="true" id="floating-scripts" class="pointer-events-none absolute inset-x-0 top-20 max-w-[1120px] mx-auto h-[360px] hidden md:block">
+      <svg class="w-full h-full overflow-visible" viewBox="0 0 1120 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="48" y="54" transform="rotate(-6 48 54)" fill="#F2EFFE" fill-opacity="0.07" font-family="'Bricolage Grotesque', sans-serif" font-size="28" font-weight="700">ಸಿನಿಮಾ</text>
+        <text x="960" y="68" transform="rotate(6 960 68)" fill="#FFB020" fill-opacity="0.08" font-family="'Bricolage Grotesque', sans-serif" font-size="28" font-weight="700">सिनेमा</text>
+        <text x="18" y="210" transform="rotate(3 18 210)" fill="#FF4D8D" fill-opacity="0.07" font-family="'Bricolage Grotesque', sans-serif" font-size="24" font-weight="700">சினிமா</text>
+        <text x="990" y="220" transform="rotate(-3 990 220)" fill="#7B5CFF" fill-opacity="0.08" font-family="'Bricolage Grotesque', sans-serif" font-size="24" font-weight="700">సినిमा</text>
+        <text x="270" y="332" transform="rotate(-2 270 332)" fill="#F2EFFE" fill-opacity="0.06" font-family="'Bricolage Grotesque', sans-serif" font-size="22" font-weight="700">സിനിമ</text>
+      </svg>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="relative z-10 w-full max-w-[880px] mx-auto px-gutter-lg pt-gutter-xl pb-gutter-md flex items-center justify-between">
+      <button id="brand-reset" type="button" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-amber rounded-sm text-left">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink-surface border border-ink-border text-neon-amber shadow-[0_0_16px_rgba(255,176,32,0.25)]">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">movie</span>
+        </span>
+        <span class="font-headline text-title-sm text-on-ink-navy tracking-tight" data-design-text-token="title-sm">Movie Buddy</span>
+      </button>
+      <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider hidden sm:inline-block" data-design-text-token="mono-sm">
+        LATE-NIGHT TICKET BOOTH · INDIA
+      </span>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-[880px] mx-auto px-gutter-lg py-gutter-lg flex-1 flex flex-col justify-center gap-gutter-xl">
+
+      <!-- WELCOME VIEW -->
+      <div id="welcome-view" class="flex flex-col gap-gutter-xl">
+        <!-- Hero Copy -->
+        <section class="text-center flex flex-col items-center gap-gutter-md">
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-ink-navy text-balance" data-design-text-token="display-xl">
+            What&#39;s the <span class="text-neon-amber vibe-glow">vibe</span> tonight?
+          </h1>
+          <p class="font-body text-body-lg text-ink-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            Tell me your mood, language and time. I&#39;ll pick from 3,000 movies and series and show where to watch in India.
+          </p>
+        </section>
+
+        <!-- 4 Example Prompts as Tilted ADMIT ONE Tickets (2x2 grid) -->
+        <section aria-label="Example vibe prompts" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            data-prompt="Something light about friendship, Kannada or Hindi, under 2 hours, free to watch"
+            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
+              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
+              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 01</span>
+            </div>
+            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
+              Something light about friendship, Kannada or Hindi, under 2 hours, free to watch
+            </p>
+          </button>
+
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            data-prompt="A family thriller with no violence"
+            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
+              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
+              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 02</span>
+            </div>
+            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
+              A family thriller with no violence
+            </p>
+          </button>
+
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            data-prompt="Malayalam series, 2 seasons or fewer, feel-good"
+            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
+              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
+              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 03</span>
+            </div>
+            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
+              Malayalam series, 2 seasons or fewer, feel-good
+            </p>
+          </button>
+
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            data-prompt="More like Iron Man, under 130 minutes"
+            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
+              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
+              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 04</span>
+            </div>
+            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
+              More like Iron Man, under 130 minutes
+            </p>
+          </button>
+        </section>
+      </div>
+
+      <!-- RESULTS / CHAT THREAD VIEW -->
+      <div id="results-view" class="hidden flex-col gap-gutter-lg">
+        <div id="chat-thread" class="flex flex-col gap-gutter-lg"></div>
+      </div>
+
+      <!-- Marquee-Bulb Chat Input -->
+      <section aria-label="Ask Movie Buddy">
+        <form id="vibe-form" class="marquee-shell bg-ink-surface rounded-card p-gutter-sm border border-ink-border">
+          <div aria-hidden="true" class="flex items-center justify-between px-gutter-md pb-gutter-xs">
+            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
+            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
+            <span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span>
+            <span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm bg-ink-navy rounded-md px-gutter-md py-gutter-sm border border-ink-border focus-within:border-neon-amber transition-colors duration-state-change">
+            <label for="vibe-input" class="sr-only">Describe your vibe, language, length, platform</label>
+            <input id="vibe-input" type="text" maxlength="2000" placeholder="Describe your vibe, language, length, platform..."
+              class="flex-1 bg-transparent border-0 text-on-ink-navy placeholder:text-ink-muted font-body text-body-md focus:ring-0 p-0">
+            <button id="send-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send vibe"
+              class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-neon-amber text-on-neon-amber shadow-[0_0_20px_rgba(255,176,32,0.45)] hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber">
+              <span id="send-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+
+          <div aria-hidden="true" class="flex items-center justify-between px-gutter-md pt-gutter-xs">
+            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
+            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
+            <span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span>
+            <span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Muted Attribution Footer -->
+    <footer class="relative z-10 w-full max-w-[880px] mx-auto px-gutter-lg py-gutter-lg text-center">
+      <p class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">
+        This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('vibe-form');
+      const input = document.getElementById('vibe-input');
+      const sendBtn = document.getElementById('send-btn');
+      const sendIcon = document.getElementById('send-icon');
+      const welcomeView = document.getElementById('welcome-view');
+      const resultsView = document.getElementById('results-view');
+      const floatingScripts = document.getElementById('floating-scripts');
+      const chatThread = document.getElementById('chat-thread');
+      const brandReset = document.getElementById('brand-reset');
+      let isInFlight = false;
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function accessPillStyle(accessType) {
+        if (accessType === 'Free' || accessType === 'Free with ads') {
+          return { cls: 'bg-pill-free text-on-pill-free', icon: 'play_circle' };
+        }
+        if (accessType === 'Subscription') {
+          return { cls: 'bg-pill-sub text-on-pill-sub', icon: 'subscriptions' };
+        }
+        if (accessType === 'Rent') {
+          return { cls: 'bg-pill-rent text-on-pill-rent', icon: 'movie' };
+        }
+        return { cls: 'bg-pill-buy text-on-pill-buy', icon: 'shopping_bag' };
+      }
+
+      function buildTicketCard(card, index) {
+        const article = el(
+          'article',
+          'ticket-stagger ticket-card bg-ticket-cream text-on-ticket-cream rounded-card overflow-visible grid grid-cols-1 md:grid-cols-[1fr_24px_264px] hover:-rotate-[0.5deg] hover:-translate-y-1 transition-transform duration-state-change'
+        );
+        article.style.animationDelay = (index * 110 + 40) + 'ms';
+
+        // Left Main Part
+        const left = el('div', 'p-gutter-lg flex flex-col gap-gutter-md');
+        const topRow = el('div', 'flex items-start gap-gutter-md');
+
+        const gradNum = (index % 5) + 1;
+        const poster = el('div', `poster-grad-${gradNum} relative overflow-hidden w-20 h-24 rounded-md shrink-0 flex items-end justify-start p-gutter-sm shadow-inner`);
+        const overlay = el('div', 'absolute inset-0 bg-gradient-to-t from-ink-navy/90 via-ink-navy/35 to-transparent');
+        overlay.setAttribute('aria-hidden', 'true');
+        const rankNum = el('span', 'relative z-10 font-display text-headline-lg text-on-ink-navy leading-none tabular-nums', String(index + 1).padStart(2, '0'));
+        poster.append(overlay, rankNum);
+
+        const info = el('div', 'flex-1 flex flex-col gap-gutter-xs min-w-0');
+        const titleRow = el('div', 'flex flex-wrap items-center justify-between gap-gutter-sm');
+        titleRow.append(
+          el('h2', 'font-headline text-headline-md text-on-ticket-cream', card.title || 'Untitled'),
+          el('span', 'font-mono text-mono-sm text-on-ticket-cream border border-on-ticket-cream rounded-sm px-gutter-sm py-gutter-xs uppercase tracking-wider shrink-0', (card.type || 'TITLE').toUpperCase())
+        );
+
+        const metaText = `${card.release_year || ''} · ${card.language || ''} · ${card.runtime_display || ''} · ${card.certification_in || 'Unknown'} · ★ ${card.rating_display || 'Not rated'}`;
+        info.append(
+          titleRow,
+          el('p', 'font-mono text-mono-sm text-ticket-ink-muted tabular-nums', metaText),
+          el('p', 'font-body text-body-md text-on-ticket-cream italic text-pretty', card.hook || '')
+        );
+        topRow.append(poster, info);
+
+        const whyBox = el('div', 'bg-ticket-cream-inset text-on-ticket-cream-inset rounded-sm p-gutter-md border-l-4 border-neon-amber');
+        whyBox.append(
+          el('p', 'font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider mb-gutter-xs', 'Why it matches'),
+          el('p', 'font-body text-body-sm text-on-ticket-cream-inset text-pretty', card.why_it_matches || '')
+        );
+        left.append(topRow, whyBox);
+
+        // Dotted Perforation with Semicircle Notches
+        const perfDesktop = el('div', 'relative hidden md:flex items-center justify-center');
+        perfDesktop.setAttribute('aria-hidden', 'true');
+        perfDesktop.append(
+          el('div', 'w-6 h-6 rounded-full bg-ink-navy absolute -top-3 left-1/2 -translate-x-1/2'),
+          el('div', 'h-full border-l-2 border-dashed border-ticket-border my-gutter-md'),
+          el('div', 'w-6 h-6 rounded-full bg-ink-navy absolute -bottom-3 left-1/2 -translate-x-1/2')
+        );
+
+        const perfMobile = el('div', 'relative flex md:hidden items-center justify-center px-gutter-lg');
+        perfMobile.setAttribute('aria-hidden', 'true');
+        perfMobile.append(el('div', 'w-full border-t-2 border-dashed border-ticket-border'));
+
+        // Right Tear-Off Stub
+        const stub = el('div', 'p-gutter-lg flex flex-col justify-between gap-gutter-md');
+        const stubTop = el('div', 'flex flex-col gap-gutter-sm');
+        stubTop.append(el('p', 'font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider', 'WHERE TO WATCH IN INDIA'));
+
+        const offersList = el('div', 'flex flex-col gap-gutter-sm');
+        const offers = (card.where_to_watch || []).slice(0, 4);
+        let checkedDate = '';
+        offers.forEach((offer) => {
+          if (!checkedDate && offer.as_of) checkedDate = offer.as_of;
+          const row = el('div', 'flex items-center justify-between gap-gutter-sm');
+          row.append(el('span', 'font-body text-body-sm text-on-ticket-cream', offer.platform_group));
+          const style = accessPillStyle(offer.access_type);
+          const pill = el('span', `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${style.cls} font-mono text-mono-sm shrink-0`);
+          const icon = el('span', 'material-symbols-outlined text-[14px]', style.icon);
+          icon.setAttribute('aria-hidden', 'true');
+          pill.append(icon, el('span', '', offer.access_type));
+          row.append(pill);
+          offersList.append(row);
+        });
+        stubTop.append(offersList);
+
+        if (checkedDate) {
+          stubTop.append(el('p', 'font-mono text-mono-sm text-ticket-ink-muted pt-gutter-xs', `Checked ${checkedDate}`));
+        }
+        stub.append(stubTop);
+
+        if (card.tmdb_url && card.tmdb_url.startsWith('https://')) {
+          const link = el('a', 'inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-gutter-sm rounded-sm border border-on-ticket-cream bg-ticket-cream text-on-ticket-cream font-mono text-mono-sm hover:bg-ticket-cream-inset transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-ticket-cream');
+          link.href = card.tmdb_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const extIcon = el('span', 'material-symbols-outlined text-[16px]', 'open_in_new');
+          extIcon.setAttribute('aria-hidden', 'true');
+          link.append(extIcon, el('span', '', 'View on TMDB'));
+          stub.append(link);
+        }
+
+        article.append(left, perfDesktop, perfMobile, stub);
+        return article;
+      }
+
+      async function submitQuery(query) {
+        if (isInFlight || !query.trim()) return;
+        isInFlight = true;
+        sendBtn.disabled = true;
+        sendIcon.textContent = 'hourglass_top';
+
+        welcomeView.classList.add('hidden');
+        if (floatingScripts) floatingScripts.classList.add('hidden');
+        resultsView.classList.remove('hidden');
+        resultsView.classList.add('flex');
+
+        // Right-aligned User Bubble
+        const userWrap = el('div', 'flex justify-end');
+        const userBubble = el('div', 'bg-ink-surface-elevated text-on-ink-surface-elevated border border-ink-border rounded-card px-gutter-lg py-gutter-md max-w-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)]');
+        userBubble.append(el('p', 'font-body text-body-md text-pretty', query));
+        userWrap.append(userBubble);
+        chatThread.append(userWrap);
+
+        // Loading indicator
+        const loadingRow = el('div', 'flex items-center gap-gutter-sm text-ink-muted font-mono text-mono-sm', 'Searching 3,000 titles & Indian platforms...');
+        chatThread.append(loadingRow);
+        loadingRow.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query }),
+          });
+          const data = await res.json();
+          loadingRow.remove();
+
+          const introRow = el('div', 'flex items-start gap-gutter-sm max-w-prose');
+          const badge = el('span', 'inline-flex items-center justify-center w-7 h-7 rounded-full bg-ink-surface border border-ink-border text-neon-amber shrink-0');
+          const ticketIcon = el('span', 'material-symbols-outlined text-[16px]', 'confirmation_number');
+          ticketIcon.setAttribute('aria-hidden', 'true');
+          badge.append(ticketIcon);
+          introRow.append(badge, el('p', 'font-body text-body-md text-on-ink-navy text-pretty', data.message || 'Done.'));
+          chatThread.append(introRow);
+
+          if (Array.isArray(data.cards) && data.cards.length > 0) {
+            const cardsSection = el('section', 'flex flex-col gap-gutter-lg');
+            data.cards.forEach((card, idx) => cardsSection.append(buildTicketCard(card, idx)));
+            chatThread.append(cardsSection);
+          }
+
+          if (Array.isArray(data.relaxations) && data.relaxations.length > 0) {
+            const relaxBox = el('div', 'bg-ink-surface border border-ink-border rounded-card p-gutter-md flex flex-col gap-gutter-xs');
+            relaxBox.append(el('p', 'font-mono text-mono-sm text-neon-amber uppercase tracking-wider', 'Filter Relaxation Options'));
+            data.relaxations.forEach((r) => {
+              const line = `Drop ${r.dropped.join(' + ')} → unlocks ${r.unlocked_count} titles`;
+              relaxBox.append(el('p', 'font-body text-body-sm text-ink-muted', line));
+            });
+            chatThread.append(relaxBox);
+          }
+        } catch (err) {
+          loadingRow.textContent = 'Could not reach Movie Buddy server. Please try again.';
+        } finally {
+          isInFlight = false;
+          sendBtn.disabled = false;
+          sendIcon.textContent = 'arrow_upward';
+          input.value = '';
+          input.focus();
+        }
+      }
+
+      document.querySelectorAll('.prompt-ticket').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prompt = btn.getAttribute('data-prompt') || '';
+          input.value = prompt;
+          submitQuery(prompt);
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitQuery(input.value);
+      });
+
+      brandReset.addEventListener('click', () => {
+        chatThread.innerHTML = '';
+        resultsView.classList.add('hidden');
+        resultsView.classList.remove('flex');
+        welcomeView.classList.remove('hidden');
+        if (floatingScripts) floatingScripts.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+      });
+    })();
+  </script>
+</body>
+
+</html>
