@@ -1,11 +1,11 @@
-<!-- Movie Buddy — Late-Night Cinema Ticket Booth -->
+<!-- Movie Buddy — Home (Desktop) -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Buddy — Late-Night Cinema Ticket Booth</title>
+  <title>Movie Buddy — Stop scrolling. Start watching.</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
     globalThis.tailwind = globalThis.tailwind || {};
@@ -14,38 +14,46 @@
       theme: {
         extend: {
           colors: {
-            'ink-navy': '#0A0A14',
-            'on-ink-navy': '#F2EFFE',
-            'ink-surface': '#141424',
-            'on-ink-surface': '#F2EFFE',
-            'ink-surface-elevated': '#1E1E32',
-            'on-ink-surface-elevated': '#E4E1F0',
-            'ink-border': '#302F3B',
-            'ink-muted': '#ACA9B8',
-            'ticket-cream': '#F6EBD9',
-            'on-ticket-cream': '#201B10',
-            'ticket-cream-inset': '#ECE1CF',
-            'on-ticket-cream-inset': '#201B10',
-            'ticket-ink-muted': '#4C4639',
-            'ticket-border': '#D7C4AD',
-            'neon-amber': '#FFB020',
-            'on-neon-amber': '#291800',
-            'hot-pink': '#FF4D8D',
-            'electric-violet': '#7B5CFF',
-            'pill-free': '#C5FFC8',
-            'on-pill-free': '#003914',
-            'pill-sub': '#E6DEFF',
-            'on-pill-sub': '#1C0062',
-            'pill-rent': '#DBE1FF',
-            'on-pill-rent': '#00174B',
-            'pill-buy': '#FFD9E0',
-            'on-pill-buy': '#3F001A',
+            'primary': '#F84464',
+            'on-primary': '#0B0B12',
+            'primary-soft': '#DF3053',
+            'primary-tint': '#FF8793',
+            'secondary': '#FFB547',
+            'on-secondary': '#291800',
+            'background': '#0B0B12',
+            'on-background': '#F2EFFF',
+            'surface': '#0B0B12',
+            'on-surface': '#F2EFFF',
+            'surface-container': '#151520',
+            'on-surface-container': '#E3E1F1',
+            'surface-container-high': '#1E1E2D',
+            'on-surface-container-high': '#F2EFFF',
+            'surface-variant': '#1B1B26',
+            'on-surface-variant': '#ACA9B9',
+            'outline': '#26263A',
+            'outline-variant': '#302F3B',
+            'muted': '#918F9E',
+            'access-free': '#22C55E',
+            'on-access-free': '#002109',
+            'access-free-text': '#4AE176',
+            'access-subscription': '#8B5CF6',
+            'on-access-subscription': '#17003C',
+            'access-subscription-text': '#D0BCFF',
+            'access-rent': '#F59E0B',
+            'on-access-rent': '#2A1700',
+            'access-rent-text': '#FFB95F',
+            'access-buy': '#38BDF8',
+            'on-access-buy': '#001E2C',
+            'access-buy-text': '#7BD0FF',
+            'error': '#FF5449',
+            'on-error': '#410002',
           },
           borderRadius: {
             'sm': '8px',
             'DEFAULT': '12px',
             'md': '16px',
-            'card': '20px',
+            'lg': '20px',
+            'xl': '24px',
             'full': '9999px',
           },
           spacing: {
@@ -55,38 +63,44 @@
             'gutter-lg': '24px',
             'gutter-xl': '32px',
             'section': '48px',
-            'page-margin': '32px',
+            'page-margin': '24px',
           },
           fontFamily: {
             'display': ['"Bricolage Grotesque"', 'sans-serif'],
             'headline': ['"Bricolage Grotesque"', 'sans-serif'],
             'title': ['"Bricolage Grotesque"', 'sans-serif'],
-            'body': ['"Inter"', 'sans-serif'],
-            'mono': ['"Space Mono"', 'monospace'],
+            'body': ['"DM Sans"', 'sans-serif'],
+            'label': ['"DM Sans"', 'sans-serif'],
           },
           fontSize: {
-            'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
-            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
-            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
-            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
-            'title-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
-            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
-            'mono-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '700' }],
-            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+            'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
           },
           transitionDuration: {
-            'state-change': '180ms',
-            'ticket-enter': '360ms',
+            'state-change': '150ms',
+            'hero-enter': '280ms',
+            'card-stagger': '260ms',
           },
           transitionDelay: {
             'state-change': '0ms',
-            'ticket-enter': '0ms',
+            'hero-enter': '0ms',
+            'card-stagger': '80ms',
           },
           transitionTimingFunction: {
             'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
-            'ticket-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'hero-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'card-stagger': 'cubic-bezier(0.2, 0, 0, 1)',
           },
         },
       },
@@ -94,13 +108,16 @@
     if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&amp;display=swap"
     rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
     rel="stylesheet">
   <style>
-    .material-symbols-outlined {
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -112,460 +129,621 @@
       vertical-align: middle;
     }
 
-    /* Subtle film grain without external images or data URIs */
+    /* Atmospheric radial spotlight behind hero */
+    .hero-spotlight {
+      background: radial-gradient(ellipse 72% 52% at 50% 18%,
+          rgba(248, 68, 100, 0.16) 0%,
+          rgba(248, 68, 100, 0.05) 45%,
+          rgba(11, 11, 18, 0) 78%);
+    }
+
+    /* Subtle film-grain overlay */
     .film-grain {
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
-        radial-gradient(rgba(255, 176, 32, 0.02) 1px, transparent 0);
-      background-size: 24px 24px, 37px 37px;
-      background-position: 0 0, 12px 15px;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
     }
 
-    .vibe-glow {
-      text-shadow:
-        0 0 18px rgba(255, 176, 32, 0.55),
-        0 0 42px rgba(255, 176, 32, 0.3);
+    /* Rank outline numeral */
+    .rank-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(248, 68, 100, 0.42);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Marquee bulb border chase */
-    .marquee-shell {
-      position: relative;
-      box-shadow:
-        0 0 36px rgba(255, 176, 32, 0.14),
-        0 0 60px rgba(123, 92, 255, 0.12);
+    /* Card hover glow */
+    .result-card:hover {
+      box-shadow: 0 12px 36px -10px rgba(248, 68, 100, 0.22);
     }
 
-    .marquee-bulb {
-      width: 5px;
-      height: 5px;
-      border-radius: 9999px;
-      background-color: #FFB020;
-      box-shadow: 0 0 8px rgba(255, 176, 32, 0.85);
-      animation: marqueeChase 1.8s infinite ease-in-out;
+    /* Example prompt card subtle tilt + crisp highlight on hover */
+    .prompt-card {
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, background-color 180ms ease, box-shadow 200ms ease;
     }
 
-    .marquee-bulb:nth-child(2n) { animation-delay: 0.45s; }
-    .marquee-bulb:nth-child(3n) { animation-delay: 0.9s; }
+    .prompt-card:hover {
+      transform: translateY(-3px) rotate(-0.35deg);
+      box-shadow: 0 12px 30px -10px rgba(248, 68, 100, 0.24), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
 
-    @keyframes marqueeChase {
-      0%, 100% {
-        opacity: 0.28;
-        transform: scale(0.85);
+    /* Subtle vibe-word marquee */
+    @keyframes vibeMarquee {
+      0% {
+        transform: translateX(0);
       }
-      50% {
-        opacity: 1;
-        transform: scale(1.15);
+
+      100% {
+        transform: translateX(-50%);
       }
     }
 
-    @keyframes ticketFadeIn {
+    .vibe-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: vibeMarquee 26s linear infinite;
+    }
+
+    .vibe-marquee-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+
+    /* Hero entrance settle (< 300ms, never invisible on first paint) */
+    @keyframes fadeUpIn {
       from {
-        opacity: 0;
-        transform: translateY(14px);
+        opacity: 0.92;
+        transform: translateY(6px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    .ticket-stagger {
-      animation: ticketFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    .animate-hero-1 {
+      animation: fadeUpIn 200ms cubic-bezier(0.2, 0, 0, 1) 0ms both;
     }
 
-    .ticket-stub-card, .ticket-card {
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.52),
-        0 0 28px rgba(255, 176, 32, 0.08);
+    .animate-hero-2 {
+      animation: fadeUpIn 220ms cubic-bezier(0.2, 0, 0, 1) 30ms both;
     }
 
-    .ticket-stub-card:hover, .ticket-card:hover {
-      box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.65),
-        0 0 32px rgba(255, 176, 32, 0.22);
+    .animate-hero-3 {
+      animation: fadeUpIn 240ms cubic-bezier(0.2, 0, 0, 1) 60ms both;
     }
 
-    /* Poster gradients (no external images) */
-    .poster-grad-1 {
-      background: linear-gradient(135deg, #291800 0%, #FFB020 55%, #FF4D8D 100%);
+    .animate-hero-4 {
+      animation: fadeUpIn 260ms cubic-bezier(0.2, 0, 0, 1) 80ms both;
     }
-    .poster-grad-2 {
-      background: linear-gradient(135deg, #1C0062 0%, #7B5CFF 52%, #FF4D8D 100%);
+
+    /* Result card stagger (< 300ms) */
+    .animate-card-in {
+      animation: fadeUpIn 240ms cubic-bezier(0.2, 0, 0, 1) both;
     }
-    .poster-grad-3 {
-      background: linear-gradient(135deg, #3F001A 0%, #FF4D8D 55%, #FFB020 100%);
+
+    /* Subtle pulse on send button when input is focused */
+    @keyframes sendPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(248, 68, 100, 0.45);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(248, 68, 100, 0);
+      }
     }
-    .poster-grad-4 {
-      background: linear-gradient(135deg, #003914 0%, #7B5CFF 55%, #FFB020 100%);
+
+    .input-shell:focus-within .send-btn {
+      animation: sendPulse 1.6s ease-in-out infinite;
     }
-    .poster-grad-5 {
-      background: linear-gradient(135deg, #00174B 0%, #FFB020 55%, #7B5CFF 100%);
+
+    /* Hide scrollbar on mobile horizontal prompt rail */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4,
+      .animate-card-in {
+        animation: none !important;
+      }
+
+      .vibe-marquee-track {
+        animation: none !important;
+      }
+
+      .input-shell:focus-within .send-btn {
+        animation: none !important;
+      }
+
+      .prompt-card:hover,
+      .result-card:hover {
+        transform: none !important;
+      }
     }
   </style>
 </head>
 
-<body class="bg-ink-navy text-on-ink-navy font-body antialiased selection:bg-neon-amber selection:text-on-neon-amber">
-  <div class="relative min-h-screen flex flex-col justify-between overflow-x-hidden film-grain">
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Atmospheric Spotlight & Film Grain -->
+    <div class="pointer-events-none fixed inset-0 hero-spotlight z-0" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 film-grain z-0" aria-hidden="true"></div>
 
-    <!-- Ambient late-night cinema glows -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-electric-violet opacity-15 blur-[120px]"></div>
-      <div class="absolute top-1/3 -left-24 w-[380px] h-[380px] rounded-full bg-hot-pink opacity-10 blur-[120px]"></div>
-      <div class="absolute bottom-16 -right-24 w-[420px] h-[360px] rounded-full bg-neon-amber opacity-10 blur-[120px]"></div>
-    </div>
+    <!-- 1. Slim Sticky Header -->
+    <header class="sticky top-0 z-30 border-b border-outline/70 bg-background/80 backdrop-blur-md">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" id="brand-reset"
+          class="inline-flex items-center gap-gutter-sm min-h-[44px] rounded-full pr-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <!-- Clapperboard-ticket glyph -->
+          <span
+            class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary/15 border border-primary/30 text-primary"
+            aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z"></path>
+              <path d="m4 11-.88-2.87a2 2 0 0 1 1.33-2.5l11.48-3.5a2 2 0 0 1 2.5 1.32l.87 2.87L4 11Z"></path>
+              <path d="m6.6 4.99 3.38 4.2"></path>
+              <path d="m11.86 3.38 3.38 4.2"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md"
+            class="font-headline text-title-md text-on-surface tracking-tight">Movie Buddy</span>
+        </a>
 
-    <!-- Faint floating Indian cinema scripts -->
-    <div aria-hidden="true" id="floating-scripts" class="pointer-events-none absolute inset-x-0 top-20 max-w-[1120px] mx-auto h-[360px] hidden md:block">
-      <svg class="w-full h-full overflow-visible" viewBox="0 0 1120 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <text x="48" y="54" transform="rotate(-6 48 54)" fill="#F2EFFE" fill-opacity="0.07" font-family="'Bricolage Grotesque', sans-serif" font-size="28" font-weight="700">ಸಿನಿಮಾ</text>
-        <text x="960" y="68" transform="rotate(6 960 68)" fill="#FFB020" fill-opacity="0.08" font-family="'Bricolage Grotesque', sans-serif" font-size="28" font-weight="700">सिनेमा</text>
-        <text x="18" y="210" transform="rotate(3 18 210)" fill="#FF4D8D" fill-opacity="0.07" font-family="'Bricolage Grotesque', sans-serif" font-size="24" font-weight="700">சினிமா</text>
-        <text x="990" y="220" transform="rotate(-3 990 220)" fill="#7B5CFF" fill-opacity="0.08" font-family="'Bricolage Grotesque', sans-serif" font-size="24" font-weight="700">సినిमा</text>
-        <text x="270" y="332" transform="rotate(-2 270 332)" fill="#F2EFFE" fill-opacity="0.06" font-family="'Bricolage Grotesque', sans-serif" font-size="22" font-weight="700">സിനിമ</text>
-      </svg>
-    </div>
-
-    <!-- Top Bar -->
-    <header class="relative z-10 w-full max-w-[880px] mx-auto px-gutter-lg pt-gutter-xl pb-gutter-md flex items-center justify-between">
-      <button id="brand-reset" type="button" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-amber rounded-sm text-left">
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink-surface border border-ink-border text-neon-amber shadow-[0_0_16px_rgba(255,176,32,0.25)]">
-          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">movie</span>
-        </span>
-        <span class="font-headline text-title-sm text-on-ink-navy tracking-tight" data-design-text-token="title-sm">Movie Buddy</span>
-      </button>
-      <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider hidden sm:inline-block" data-design-text-token="mono-sm">
-        LATE-NIGHT TICKET BOOTH · INDIA
-      </span>
+        <button id="new-chat-btn" data-component-id="button-ghost" data-component-type="button"
+          data-component-variant="tertiary" type="button"
+          class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-full text-on-surface-variant font-label text-label-lg hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span data-design-text-token="label-lg">New chat</span>
+        </button>
+      </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="relative z-10 w-full max-w-[880px] mx-auto px-gutter-lg py-gutter-lg flex-1 flex flex-col justify-center gap-gutter-xl">
+    <!-- Main Content -->
+    <main id="top"
+      class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-gutter-md md:px-gutter-xl pt-section pb-gutter-xl flex flex-col">
 
-      <!-- WELCOME VIEW -->
-      <div id="welcome-view" class="flex flex-col gap-gutter-xl">
-        <!-- Hero Copy -->
-        <section class="text-center flex flex-col items-center gap-gutter-md">
-          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-ink-navy text-balance" data-design-text-token="display-xl">
-            What&#39;s the <span class="text-neon-amber vibe-glow">vibe</span> tonight?
+      <!-- 2. Welcome Hero + 3. Example Prompt Cards (Initial State) -->
+      <section id="welcome-view" class="flex-1 flex flex-col justify-center py-gutter-lg">
+        <div class="text-center max-w-2xl mx-auto mb-gutter-xl">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display"
+            data-design-text-token="display-xl"
+            class="animate-hero-1 font-display text-display-xl-mobile md:text-display-xl text-on-surface text-balance mb-gutter-md">
+            Stop scrolling. Start watching.
           </h1>
-          <p class="font-body text-body-lg text-ink-muted max-w-prose text-pretty" data-design-text-token="body-lg">
-            Tell me your mood, language and time. I&#39;ll pick from 3,000 movies and series and show where to watch in India.
+          <p data-design-text-token="body-lg"
+            class="animate-hero-2 font-body text-body-lg text-on-surface-container text-pretty mb-gutter-xs">
+            Tell me your vibe. I&#39;ll find what to watch and where to stream it legally in India.
           </p>
-        </section>
+          <p data-design-text-token="body-sm" class="animate-hero-3 font-body text-body-sm text-muted text-balance">
+            Picks come only from a curated set of 3,000 movies and series.
+          </p>
 
-        <!-- 4 Example Prompts as Tilted ADMIT ONE Tickets (2x2 grid) -->
-        <section aria-label="Example vibe prompts" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
-          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
-            data-prompt="Something light about friendship, Kannada or Hindi, under 2 hours, free to watch"
-            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
-            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
-              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
-              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 01</span>
+          <!-- Subtle Vibe-Word Marquee Strip -->
+          <div class="animate-hero-3 mt-gutter-lg overflow-hidden vibe-marquee-mask max-w-lg mx-auto"
+            aria-hidden="true">
+            <div class="vibe-marquee-track gap-gutter-sm items-center">
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">cozy</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-primary-tint">mind-bending</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">feel-good</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">edge-of-seat</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-primary-tint">nostalgic</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">slow-burn</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">cozy</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-primary-tint">mind-bending</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">feel-good</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">edge-of-seat</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-primary-tint">nostalgic</span>
+              <span
+                class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline/70 font-label text-label-md text-on-surface-variant">slow-burn</span>
             </div>
-            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
+          </div>
+        </div>
+
+        <!-- 4 Tappable Example Prompt Cards: 2x2 grid on desktop, horizontal scroll on mobile -->
+        <div
+          class="animate-hero-4 flex md:grid md:grid-cols-2 gap-gutter-md overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-gutter-xs md:pb-0 -mx-gutter-md px-gutter-md md:mx-0 md:px-0"
+          role="list" aria-label="Example vibe prompts">
+          <!-- Card 1 -->
+          <button type="button" role="listitem"
+            data-prompt="Something light about friendship, Kannada or Hindi, under 2 hours, free to watch"
+            data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            class="prompt-card group shrink-0 w-72 md:w-auto snap-start text-left p-gutter-lg rounded-md bg-surface-container border border-outline hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-gutter-sm min-h-[44px]">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary-tint">Light
+                friendship</span>
+              <span
+                class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary-tint transition-colors duration-state-change"
+                aria-hidden="true">arrow_forward</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
               Something light about friendship, Kannada or Hindi, under 2 hours, free to watch
             </p>
           </button>
 
-          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
-            data-prompt="A family thriller with no violence"
-            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
-            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
-              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
-              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 02</span>
+          <!-- Card 2 -->
+          <button type="button" role="listitem" data-prompt="A dark Tamil thriller series, nothing too gory"
+            data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            class="prompt-card group shrink-0 w-72 md:w-auto snap-start text-left p-gutter-lg rounded-md bg-surface-container border border-outline hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-gutter-sm min-h-[44px]">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary-tint">Dark and
+                gripping</span>
+              <span
+                class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary-tint transition-colors duration-state-change"
+                aria-hidden="true">arrow_forward</span>
             </div>
-            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
-              A family thriller with no violence
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
+              A dark Tamil thriller series, nothing too gory
             </p>
           </button>
 
-          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
-            data-prompt="Malayalam series, 2 seasons or fewer, feel-good"
-            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
-            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
-              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
-              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 03</span>
+          <!-- Card 3 -->
+          <button type="button" role="listitem"
+            data-prompt="Feel-good Malayalam movies to watch with family, under 2.5 hours"
+            data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            class="prompt-card group shrink-0 w-72 md:w-auto snap-start text-left p-gutter-lg rounded-md bg-surface-container border border-outline hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-gutter-sm min-h-[44px]">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary-tint">Family
+                night</span>
+              <span
+                class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary-tint transition-colors duration-state-change"
+                aria-hidden="true">arrow_forward</span>
             </div>
-            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
-              Malayalam series, 2 seasons or fewer, feel-good
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
+              Feel-good Malayalam movies to watch with family, under 2.5 hours
             </p>
           </button>
 
-          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
-            data-prompt="More like Iron Man, under 130 minutes"
-            class="prompt-ticket ticket-stub-card group text-left bg-ticket-cream text-on-ticket-cream rounded-card p-gutter-md border border-ticket-border flex flex-col justify-between gap-gutter-sm -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber cursor-pointer">
-            <div class="flex items-center justify-between gap-gutter-sm border-b border-dashed border-ticket-border pb-gutter-xs">
-              <span class="font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider" data-design-text-token="mono-sm">ADMIT ONE</span>
-              <span class="font-mono text-mono-sm text-ticket-ink-muted tabular-nums" data-design-text-token="mono-sm">NO. 04</span>
+          <!-- Card 4 -->
+          <button type="button" role="listitem" data-prompt-prefill="More like " data-prompt-suffix=", but lighter"
+            data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            class="prompt-card group shrink-0 w-72 md:w-auto snap-start text-left p-gutter-lg rounded-md bg-surface-container border border-outline hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-gutter-sm min-h-[44px]">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary-tint">More
+                like...</span>
+              <span
+                class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary-tint transition-colors duration-state-change"
+                aria-hidden="true">arrow_forward</span>
             </div>
-            <p class="font-body text-body-md text-on-ticket-cream font-medium text-pretty" data-design-text-token="body-md">
-              More like Iron Man, under 130 minutes
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
+              More like <span
+                class="inline-block px-gutter-sm py-0.5 rounded-sm bg-primary/15 text-primary-tint border border-primary/30 font-label text-label-md">[a
+                title]</span>, but lighter
             </p>
           </button>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <!-- RESULTS / CHAT THREAD VIEW -->
-      <div id="results-view" class="hidden flex-col gap-gutter-lg">
-        <div id="chat-thread" class="flex flex-col gap-gutter-lg"></div>
-      </div>
-
-      <!-- Marquee-Bulb Chat Input -->
-      <section aria-label="Ask Movie Buddy">
-        <form id="vibe-form" class="marquee-shell bg-ink-surface rounded-card p-gutter-sm border border-ink-border">
-          <div aria-hidden="true" class="flex items-center justify-between px-gutter-md pb-gutter-xs">
-            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
-            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
-            <span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span>
-            <span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span>
-          </div>
-
-          <div class="flex items-center gap-gutter-sm bg-ink-navy rounded-md px-gutter-md py-gutter-sm border border-ink-border focus-within:border-neon-amber transition-colors duration-state-change">
-            <label for="vibe-input" class="sr-only">Describe your vibe, language, length, platform</label>
-            <input id="vibe-input" type="text" maxlength="2000" placeholder="Describe your vibe, language, length, platform..."
-              class="flex-1 bg-transparent border-0 text-on-ink-navy placeholder:text-ink-muted font-body text-body-md focus:ring-0 p-0">
-            <button id="send-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send vibe"
-              class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-neon-amber text-on-neon-amber shadow-[0_0_20px_rgba(255,176,32,0.45)] hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-amber">
-              <span id="send-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
-            </button>
-          </div>
-
-          <div aria-hidden="true" class="flex items-center justify-between px-gutter-md pt-gutter-xs">
-            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
-            <span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span><span class="marquee-bulb"></span>
-            <span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span><span class="marquee-bulb hidden sm:inline-block"></span>
-            <span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span><span class="marquee-bulb hidden md:inline-block"></span>
-          </div>
-        </form>
+      <!-- 4. Chat Area & 5. Results (Hidden until user interacts) -->
+      <section id="chat-view" class="hidden flex-1 flex-col gap-gutter-xl pb-gutter-xl" aria-live="polite">
+        <div id="chat-thread" class="flex flex-col gap-gutter-xl"></div>
       </section>
 
     </main>
 
-    <!-- Muted Attribution Footer -->
-    <footer class="relative z-10 w-full max-w-[880px] mx-auto px-gutter-lg py-gutter-lg text-center">
-      <p class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">
-        This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.
-      </p>
-    </footer>
+    <!-- 6. Docked Chat Input Bar (Sticky, Glass Blur) -->
+    <div class="sticky bottom-0 z-30 border-t border-outline/60 bg-background/85 backdrop-blur-md">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-md pb-gutter-sm">
+        <form id="vibe-form" class="flex flex-col gap-gutter-sm">
+          <div
+            class="input-shell flex items-center gap-gutter-sm p-1.5 pl-gutter-lg rounded-full bg-surface-container border border-outline focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 transition-colors duration-state-change">
+            <label for="vibe-input" class="sr-only">Describe your vibe, language, length, platform</label>
+            <input id="vibe-input" type="text" autocomplete="off"
+              placeholder="Describe your vibe, language, length, platform..." aria-describedby="vibe-helper"
+              class="flex-1 min-h-[44px] bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+            <button type="submit" aria-label="Send vibe" data-component-id="button-icon" data-component-type="button"
+              data-component-variant="icon"
+              class="send-btn inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-primary text-on-primary hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container transition-transform duration-state-change ease-state-change active:scale-95">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+          <p id="vibe-helper" data-design-text-token="body-sm" class="font-body text-body-sm text-muted text-center">
+            Try: free to watch, under 2 hours, with family, no violence
+          </p>
+        </form>
+      </div>
 
+      <!-- 7. Footer -->
+      <footer class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl pb-gutter-md pt-gutter-xs">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-gutter-sm text-center">
+          <!-- TMDB logo slot -->
+          <span
+            class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm tracking-wider"
+            aria-label="TMDB">
+            TMDB
+          </span>
+          <p data-design-text-token="label-md" class="font-body text-label-md text-muted">
+            This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by
+            JustWatch.
+          </p>
+        </div>
+      </footer>
+    </div>
   </div>
 
+  <!-- Connected Movie Buddy API Logic -->
   <script>
     (function () {
-      const form = document.getElementById('vibe-form');
-      const input = document.getElementById('vibe-input');
-      const sendBtn = document.getElementById('send-btn');
-      const sendIcon = document.getElementById('send-icon');
       const welcomeView = document.getElementById('welcome-view');
-      const resultsView = document.getElementById('results-view');
-      const floatingScripts = document.getElementById('floating-scripts');
+      const chatView = document.getElementById('chat-view');
       const chatThread = document.getElementById('chat-thread');
+      const vibeForm = document.getElementById('vibe-form');
+      const vibeInput = document.getElementById('vibe-input');
+      const sendBtn = vibeForm ? vibeForm.querySelector('.send-btn') : null;
+      const newChatBtn = document.getElementById('new-chat-btn');
       const brandReset = document.getElementById('brand-reset');
       let isInFlight = false;
 
-      function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined && text !== null) node.textContent = String(text);
-        return node;
+      const ACCESS_CLASSES = {
+        'Free': 'bg-access-free text-on-access-free',
+        'Free with ads': 'bg-access-free text-on-access-free',
+        'Subscription': 'bg-access-subscription text-on-access-subscription',
+        'Rent': 'bg-access-rent text-on-access-rent',
+        'Buy': 'bg-access-buy text-on-access-buy'
+      };
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      function accessPillStyle(accessType) {
-        if (accessType === 'Free' || accessType === 'Free with ads') {
-          return { cls: 'bg-pill-free text-on-pill-free', icon: 'play_circle' };
-        }
-        if (accessType === 'Subscription') {
-          return { cls: 'bg-pill-sub text-on-pill-sub', icon: 'subscriptions' };
-        }
-        if (accessType === 'Rent') {
-          return { cls: 'bg-pill-rent text-on-pill-rent', icon: 'movie' };
-        }
-        return { cls: 'bg-pill-buy text-on-pill-buy', icon: 'shopping_bag' };
+      function getInitials(title) {
+        const words = String(title || 'MB').trim().split(/\s+/);
+        if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+        return String(title || 'MB').slice(0, 2).toUpperCase();
       }
 
-      function buildTicketCard(card, index) {
-        const article = el(
-          'article',
-          'ticket-stagger ticket-card bg-ticket-cream text-on-ticket-cream rounded-card overflow-visible grid grid-cols-1 md:grid-cols-[1fr_24px_264px] hover:-rotate-[0.5deg] hover:-translate-y-1 transition-transform duration-state-change'
-        );
-        article.style.animationDelay = (index * 110 + 40) + 'ms';
+      function renderResultCard(card, index) {
+        const isFirst = index === 0;
+        const cardPadding = isFirst ? 'p-gutter-lg md:p-gutter-xl' : 'p-gutter-lg';
+        const delayMs = index * 80;
+        const rank = String(index + 1).padStart(2, '0');
+        const initials = escapeHtml(getInitials(card.title));
+        const ratingText = escapeHtml(String(card.rating_display || 'Not rated').replace(' / 10', ''));
 
-        // Left Main Part
-        const left = el('div', 'p-gutter-lg flex flex-col gap-gutter-md');
-        const topRow = el('div', 'flex items-start gap-gutter-md');
+        const offers = Array.isArray(card.where_to_watch) ? card.where_to_watch.slice(0, 5) : [];
+        let checkedDate = '2026-11-21';
+        const platformChips = offers.map(p => {
+          if (p.as_of) checkedDate = p.as_of;
+          const badgeClass = ACCESS_CLASSES[p.access_type] || 'bg-surface-variant text-on-surface-variant';
+          return `
+            <span class="inline-flex items-center gap-gutter-sm pl-gutter-md pr-gutter-xs py-gutter-xs rounded-full bg-surface-variant border border-outline">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">${escapeHtml(p.platform_group)}</span>
+              <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full font-label text-label-md ${badgeClass}">${escapeHtml(p.access_type)}</span>
+            </span>
+          `;
+        }).join('');
 
-        const gradNum = (index % 5) + 1;
-        const poster = el('div', `poster-grad-${gradNum} relative overflow-hidden w-20 h-24 rounded-md shrink-0 flex items-end justify-start p-gutter-sm shadow-inner`);
-        const overlay = el('div', 'absolute inset-0 bg-gradient-to-t from-ink-navy/90 via-ink-navy/35 to-transparent');
-        overlay.setAttribute('aria-hidden', 'true');
-        const rankNum = el('span', 'relative z-10 font-display text-headline-lg text-on-ink-navy leading-none tabular-nums', String(index + 1).padStart(2, '0'));
-        poster.append(overlay, rankNum);
+        const hasPoster = card.poster_url && String(card.poster_url).startsWith('https://');
+        const posterInner = hasPoster
+          ? `<img src="${escapeHtml(card.poster_url)}" alt="${escapeHtml(card.title)} poster" class="w-full h-full object-cover" loading="lazy">`
+          : `<span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-variant tracking-tight">${initials}</span>
+             <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted mt-gutter-xs">${escapeHtml(card.language)}</span>`;
 
-        const info = el('div', 'flex-1 flex flex-col gap-gutter-xs min-w-0');
-        const titleRow = el('div', 'flex flex-wrap items-center justify-between gap-gutter-sm');
-        titleRow.append(
-          el('h2', 'font-headline text-headline-md text-on-ticket-cream', card.title || 'Untitled'),
-          el('span', 'font-mono text-mono-sm text-on-ticket-cream border border-on-ticket-cream rounded-sm px-gutter-sm py-gutter-xs uppercase tracking-wider shrink-0', (card.type || 'TITLE').toUpperCase())
-        );
+        const tmdbHref = (card.tmdb_url && String(card.tmdb_url).startsWith('https://'))
+          ? escapeHtml(card.tmdb_url)
+          : 'https://www.themoviedb.org/';
 
-        const metaText = `${card.release_year || ''} · ${card.language || ''} · ${card.runtime_display || ''} · ${card.certification_in || 'Unknown'} · ★ ${card.rating_display || 'Not rated'}`;
-        info.append(
-          titleRow,
-          el('p', 'font-mono text-mono-sm text-ticket-ink-muted tabular-nums', metaText),
-          el('p', 'font-body text-body-md text-on-ticket-cream italic text-pretty', card.hook || '')
-        );
-        topRow.append(poster, info);
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            style="animation-delay: ${delayMs}ms"
+            class="result-card animate-card-in relative ${cardPadding} rounded-lg bg-surface-container border ${isFirst ? 'border-primary/40' : 'border-outline'} hover:border-primary/60 hover:-translate-y-1 transition-all duration-card-stagger ease-card-stagger"
+          >
+            <div class="flex flex-col md:flex-row gap-gutter-lg items-start">
+              <!-- Poster 2:3 -->
+              <div class="relative ${isFirst ? 'w-32 md:w-40' : 'w-28 md:w-36'} aspect-[2/3] shrink-0 rounded bg-surface-container-high border border-outline flex flex-col items-center justify-center overflow-hidden">
+                ${posterInner}
+              </div>
 
-        const whyBox = el('div', 'bg-ticket-cream-inset text-on-ticket-cream-inset rounded-sm p-gutter-md border-l-4 border-neon-amber');
-        whyBox.append(
-          el('p', 'font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider mb-gutter-xs', 'Why it matches'),
-          el('p', 'font-body text-body-sm text-on-ticket-cream-inset text-pretty', card.why_it_matches || '')
-        );
-        left.append(topRow, whyBox);
+              <!-- Right Column -->
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm w-full">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <div class="flex items-center gap-gutter-sm flex-wrap">
+                      ${isFirst ? '<span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-primary/15 border border-primary/40 font-label text-label-md text-primary-tint">Top pick</span>' : ''}
+                      <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">${escapeHtml(card.title)}</h3>
+                    </div>
 
-        // Dotted Perforation with Semicircle Notches
-        const perfDesktop = el('div', 'relative hidden md:flex items-center justify-center');
-        perfDesktop.setAttribute('aria-hidden', 'true');
-        perfDesktop.append(
-          el('div', 'w-6 h-6 rounded-full bg-ink-navy absolute -top-3 left-1/2 -translate-x-1/2'),
-          el('div', 'h-full border-l-2 border-dashed border-ticket-border my-gutter-md'),
-          el('div', 'w-6 h-6 rounded-full bg-ink-navy absolute -bottom-3 left-1/2 -translate-x-1/2')
-        );
+                    <!-- Metadata Pills -->
+                    <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                      <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-surface-variant border border-outline font-label text-label-md text-on-surface-variant">${escapeHtml(card.type)}</span>
+                      <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-surface-variant border border-outline font-label text-label-md text-on-surface-variant tabular-nums">${escapeHtml(card.release_year)}</span>
+                      <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-surface-variant border border-outline font-label text-label-md text-on-surface-variant">${escapeHtml(card.language)}</span>
+                      <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-surface-variant border border-outline font-label text-label-md text-on-surface-variant tabular-nums">${escapeHtml(card.runtime_display)}</span>
+                      <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-surface-variant border border-outline font-label text-label-md text-on-surface-variant">${escapeHtml(card.certification_in || 'Unknown')}</span>
+                    </div>
+                  </div>
 
-        const perfMobile = el('div', 'relative flex md:hidden items-center justify-center px-gutter-lg');
-        perfMobile.setAttribute('aria-hidden', 'true');
-        perfMobile.append(el('div', 'w-full border-t-2 border-dashed border-ticket-border'));
+                  <!-- Rank + Amber Star Rating -->
+                  <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                    <span class="rank-outline font-display text-display-lg leading-none select-none">${rank}</span>
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">${ratingText}</span>
+                    </div>
+                  </div>
+                </div>
 
-        // Right Tear-Off Stub
-        const stub = el('div', 'p-gutter-lg flex flex-col justify-between gap-gutter-md');
-        const stubTop = el('div', 'flex flex-col gap-gutter-sm');
-        stubTop.append(el('p', 'font-mono text-mono-sm text-ticket-ink-muted uppercase tracking-wider', 'WHERE TO WATCH IN INDIA'));
+                <!-- One-line italic hook -->
+                <p data-design-text-token="body-md" class="font-body text-body-md italic text-on-surface-variant text-pretty">
+                  ${escapeHtml(card.hook)}
+                </p>
 
-        const offersList = el('div', 'flex flex-col gap-gutter-sm');
-        const offers = (card.where_to_watch || []).slice(0, 4);
-        let checkedDate = '';
-        offers.forEach((offer) => {
-          if (!checkedDate && offer.as_of) checkedDate = offer.as_of;
-          const row = el('div', 'flex items-center justify-between gap-gutter-sm');
-          row.append(el('span', 'font-body text-body-sm text-on-ticket-cream', offer.platform_group));
-          const style = accessPillStyle(offer.access_type);
-          const pill = el('span', `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${style.cls} font-mono text-mono-sm shrink-0`);
-          const icon = el('span', 'material-symbols-outlined text-[14px]', style.icon);
-          icon.setAttribute('aria-hidden', 'true');
-          pill.append(icon, el('span', '', offer.access_type));
-          row.append(pill);
-          offersList.append(row);
-        });
-        stubTop.append(offersList);
+                <!-- Why it matches -->
+                <div class="pl-gutter-md border-l-2 border-primary py-0.5">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-container text-pretty">
+                    <span class="font-label text-label-md text-primary-tint mr-gutter-xs">Why it matches:</span>${escapeHtml(card.why_it_matches)}
+                  </p>
+                </div>
 
-        if (checkedDate) {
-          stubTop.append(el('p', 'font-mono text-mono-sm text-ticket-ink-muted pt-gutter-xs', `Checked ${checkedDate}`));
-        }
-        stub.append(stubTop);
+                <!-- Where to watch in India -->
+                <div class="pt-gutter-xs flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Where to watch in India</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    ${platformChips || '<span class="font-body text-body-sm text-muted">No India streaming offer listed</span>'}
+                  </div>
+                </div>
 
-        if (card.tmdb_url && card.tmdb_url.startsWith('https://')) {
-          const link = el('a', 'inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-gutter-sm rounded-sm border border-on-ticket-cream bg-ticket-cream text-on-ticket-cream font-mono text-mono-sm hover:bg-ticket-cream-inset transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-ticket-cream');
-          link.href = card.tmdb_url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          const extIcon = el('span', 'material-symbols-outlined text-[16px]', 'open_in_new');
-          extIcon.setAttribute('aria-hidden', 'true');
-          link.append(extIcon, el('span', '', 'View on TMDB'));
-          stub.append(link);
-        }
-
-        article.append(left, perfDesktop, perfMobile, stub);
-        return article;
+                <!-- Footer row -->
+                <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md border-t border-outline/60 mt-gutter-xs">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Availability checked on ${escapeHtml(checkedDate)}</span>
+                  <a
+                    href="${tmdbHref}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-component-id="button-with-icon"
+                    data-component-type="button"
+                    data-component-variant="with-icon"
+                    class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-full border border-outline bg-surface-container-high text-on-surface-container font-label text-label-lg hover:border-primary hover:text-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-design-text-token="label-lg">View on TMDB</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
       }
 
-      async function submitQuery(query) {
-        if (isInFlight || !query.trim()) return;
+      async function submitQuery(queryText) {
+        const trimmed = queryText.trim();
+        if (!trimmed || isInFlight) return;
+
         isInFlight = true;
-        sendBtn.disabled = true;
-        sendIcon.textContent = 'hourglass_top';
+        if (sendBtn) sendBtn.disabled = true;
 
         welcomeView.classList.add('hidden');
-        if (floatingScripts) floatingScripts.classList.add('hidden');
-        resultsView.classList.remove('hidden');
-        resultsView.classList.add('flex');
+        chatView.classList.remove('hidden');
+        chatView.classList.add('flex');
 
-        // Right-aligned User Bubble
-        const userWrap = el('div', 'flex justify-end');
-        const userBubble = el('div', 'bg-ink-surface-elevated text-on-ink-surface-elevated border border-ink-border rounded-card px-gutter-lg py-gutter-md max-w-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)]');
-        userBubble.append(el('p', 'font-body text-body-md text-pretty', query));
-        userWrap.append(userBubble);
-        chatThread.append(userWrap);
+        const turnId = 'turn-' + Date.now();
+        const userHtml = `
+          <div id="${turnId}" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col items-end gap-gutter-sm">
+              <div class="max-w-xl px-gutter-lg py-gutter-md rounded-lg rounded-br-sm bg-primary text-on-primary">
+                <p data-design-text-token="body-md" class="font-body text-body-md font-medium text-pretty">${escapeHtml(trimmed)}</p>
+              </div>
+            </div>
+            <div class="loading-row flex items-center gap-gutter-sm text-on-surface-variant font-body text-body-md">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+              <span>Searching 3,000 titles and Indian streaming availability...</span>
+            </div>
+          </div>
+        `;
+        chatThread.insertAdjacentHTML('beforeend', userHtml);
+        vibeInput.value = '';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
 
-        // Loading indicator
-        const loadingRow = el('div', 'flex items-center gap-gutter-sm text-ink-muted font-mono text-mono-sm', 'Searching 3,000 titles & Indian platforms...');
-        chatThread.append(loadingRow);
-        loadingRow.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        const turnEl = document.getElementById(turnId);
+        const loadingEl = turnEl ? turnEl.querySelector('.loading-row') : null;
 
         try {
           const res = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query }),
+            body: JSON.stringify({ query: trimmed }),
           });
           const data = await res.json();
-          loadingRow.remove();
+          if (loadingEl) loadingEl.remove();
 
-          const introRow = el('div', 'flex items-start gap-gutter-sm max-w-prose');
-          const badge = el('span', 'inline-flex items-center justify-center w-7 h-7 rounded-full bg-ink-surface border border-ink-border text-neon-amber shrink-0');
-          const ticketIcon = el('span', 'material-symbols-outlined text-[16px]', 'confirmation_number');
-          ticketIcon.setAttribute('aria-hidden', 'true');
-          badge.append(ticketIcon);
-          introRow.append(badge, el('p', 'font-body text-body-md text-on-ink-navy text-pretty', data.message || 'Done.'));
-          chatThread.append(introRow);
+          const cardsHtml = Array.isArray(data.cards) && data.cards.length > 0
+            ? `<div class="flex flex-col gap-gutter-md">${data.cards.map((c, i) => renderResultCard(c, i)).join('')}</div>`
+            : '';
 
-          if (Array.isArray(data.cards) && data.cards.length > 0) {
-            const cardsSection = el('section', 'flex flex-col gap-gutter-lg');
-            data.cards.forEach((card, idx) => cardsSection.append(buildTicketCard(card, idx)));
-            chatThread.append(cardsSection);
-          }
+          const relaxHtml = Array.isArray(data.relaxations) && data.relaxations.length > 0
+            ? `<div class="p-gutter-lg rounded-md bg-surface-container border border-outline flex flex-col gap-gutter-xs">
+                 <span class="font-label text-label-md text-secondary uppercase tracking-wider">Filter relaxation options</span>
+                 ${data.relaxations.map(r => `<p class="font-body text-body-sm text-on-surface-container">Drop <strong>${escapeHtml(r.dropped.join(' + '))}</strong> to unlock <strong>${escapeHtml(r.unlocked_count)}</strong> titles.</p>`).join('')}
+               </div>`
+            : '';
 
-          if (Array.isArray(data.relaxations) && data.relaxations.length > 0) {
-            const relaxBox = el('div', 'bg-ink-surface border border-ink-border rounded-card p-gutter-md flex flex-col gap-gutter-xs');
-            relaxBox.append(el('p', 'font-mono text-mono-sm text-neon-amber uppercase tracking-wider', 'Filter Relaxation Options'));
-            data.relaxations.forEach((r) => {
-              const line = `Drop ${r.dropped.join(' + ')} → unlocks ${r.unlocked_count} titles`;
-              relaxBox.append(el('p', 'font-body text-body-sm text-ink-muted', line));
-            });
-            chatThread.append(relaxBox);
-          }
+          const replyHtml = `
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/15 border border-primary/30 text-primary shrink-0" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z"/>
+                    <path d="m4 11-.88-2.87a2 2 0 0 1 1.33-2.5l11.48-3.5a2 2 0 0 1 2.5 1.32l.87 2.87L4 11Z"/>
+                  </svg>
+                </span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">${escapeHtml(data.message || 'Done.')}</p>
+              </div>
+              ${cardsHtml}
+              ${relaxHtml}
+            </div>
+          `;
+          if (turnEl) turnEl.insertAdjacentHTML('beforeend', replyHtml);
         } catch (err) {
-          loadingRow.textContent = 'Could not reach Movie Buddy server. Please try again.';
+          if (loadingEl) loadingEl.innerHTML = '<span class="text-error font-body text-body-md">Could not reach Movie Buddy server. Please try again.</span>';
         } finally {
           isInFlight = false;
-          sendBtn.disabled = false;
-          sendIcon.textContent = 'arrow_upward';
-          input.value = '';
-          input.focus();
+          if (sendBtn) sendBtn.disabled = false;
+          vibeInput.focus();
+          window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
         }
       }
 
-      document.querySelectorAll('.prompt-ticket').forEach((btn) => {
+      function resetChat(e) {
+        if (e) e.preventDefault();
+        chatThread.innerHTML = '';
+        chatView.classList.add('hidden');
+        chatView.classList.remove('flex');
+        welcomeView.classList.remove('hidden');
+        vibeInput.value = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.prompt-card').forEach(btn => {
         btn.addEventListener('click', () => {
-          const prompt = btn.getAttribute('data-prompt') || '';
-          input.value = prompt;
-          submitQuery(prompt);
+          const directPrompt = btn.getAttribute('data-prompt');
+          if (directPrompt) {
+            submitQuery(directPrompt);
+            return;
+          }
+          const prefix = btn.getAttribute('data-prompt-prefill') || '';
+          const suffix = btn.getAttribute('data-prompt-suffix') || '';
+          vibeInput.value = prefix + suffix;
+          vibeInput.focus();
+          vibeInput.setSelectionRange(prefix.length, prefix.length);
         });
       });
 
-      form.addEventListener('submit', (e) => {
+      vibeForm.addEventListener('submit', e => {
         e.preventDefault();
-        submitQuery(input.value);
+        submitQuery(vibeInput.value);
       });
 
-      brandReset.addEventListener('click', () => {
-        chatThread.innerHTML = '';
-        resultsView.classList.add('hidden');
-        resultsView.classList.remove('flex');
-        welcomeView.classList.remove('hidden');
-        if (floatingScripts) floatingScripts.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-      });
+      newChatBtn.addEventListener('click', resetChat);
+      brandReset.addEventListener('click', resetChat);
     })();
   </script>
 </body>

@@ -13,8 +13,9 @@ def test_ui_index_html_exists_and_has_required_elements() -> None:
     index_path = UI_DIR / "index.html"
     assert index_path.exists()
     html = index_path.read_text(encoding="utf-8")
-    assert REQUIRED_FOOTER in html
-    assert html.count("prompt-ticket") >= 4
+    normalized = " ".join(html.split())
+    assert REQUIRED_FOOTER in normalized
+    assert html.count("prompt-card") >= 4
     assert 'id="vibe-input"' in html
     assert "/api/chat" in html
 
